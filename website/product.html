@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product — The Fitted Joint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a href="index.html" class="logo">The Fitted Joint</a>
+      <div class="nav-links" id="nav-links">
+        <a class="link-underline" href="index.html#shop">Shop</a>
+        <a class="link-underline" href="index.html#edit">Collections</a>
+        <a class="link-underline" href="index.html#journal">Journal</a>
+      </div>
+      <div class="nav-actions">
+        <a href="index.html#shop" class="btn btn-dark bag-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+          Bag (<span class="bag-count">0</span>)
+        </a>
+        <button type="button" class="icon-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <p class="breadcrumb">
+      <a class="link-underline" href="index.html">Home</a> /
+      <span data-product-cat>Outerwear</span> /
+      <span data-product-name>Arden Wool Overcoat</span>
+    </p>
+
+    <div class="pdp">
+      <div class="gallery">
+        <div class="tile main reveal">
+          <div class="tile-img" role="img" aria-label="Front view"></div>
+        </div>
+        <div class="tile reveal" data-delay="1">
+          <div class="tile-img" style="--tone:#CBC3B5" role="img" aria-label="Back view"></div>
+        </div>
+        <div class="tile reveal" data-delay="2">
+          <div class="tile-img" style="--tone:#BDB5A6" role="img" aria-label="Fabric detail"></div>
+        </div>
+      </div>
+
+      <div class="buy reveal" data-delay="1">
+        <div class="buy-head">
+          <span class="tag">New season</span>
+          <h1 data-product-name>Arden Wool Overcoat</h1>
+          <p class="price" data-product-price>[PRICE]</p>
+        </div>
+
+        <p class="lead" style="max-width:none;font-size:17px">A long, relaxed overcoat in heavyweight brushed wool. Dropped shoulders, a clean single-breasted front and deep welt pockets.</p>
+
+        <div class="option">
+          <p class="option-label"><span><b>Colour</b> <span>· <span id="color-name">Oat</span></span></span></p>
+          <div class="swatches" role="radiogroup" aria-label="Colour">
+            <button type="button" class="swatch" role="radio" aria-checked="true"  aria-label="Oat"      data-name="Oat"      data-hex="#D6CFC2"><span style="background:#D6CFC2"></span></button>
+            <button type="button" class="swatch" role="radio" aria-checked="false" aria-label="Charcoal" data-name="Charcoal" data-hex="#4A4946"><span style="background:#4A4946"></span></button>
+            <button type="button" class="swatch" role="radio" aria-checked="false" aria-label="Olive"    data-name="Olive"    data-hex="#6E7257"><span style="background:#6E7257"></span></button>
+          </div>
+        </div>
+
+        <div class="option">
+          <p class="option-label"><b>Size</b> <a class="link-underline" href="#" style="color:var(--ink-soft)">Size guide</a></p>
+          <div class="sizes" role="radiogroup" aria-label="Size">
+            <button type="button" class="size" role="radio" aria-checked="false">XS</button>
+            <button type="button" class="size" role="radio" aria-checked="false">S</button>
+            <button type="button" class="size" role="radio" aria-checked="true">M</button>
+            <button type="button" class="size" role="radio" aria-checked="false">L</button>
+            <button type="button" class="size" role="radio" aria-checked="false">XL</button>
+          </div>
+        </div>
+
+        <div class="buy-actions">
+          <button type="button" id="add-to-bag" class="btn btn-dark">Add to bag</button>
+          <button type="button" class="icon-btn wish" aria-label="Save to wishlist" aria-pressed="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>
+          </button>
+        </div>
+
+        <div class="accordion">
+          <div class="acc-item open">
+            <button type="button" class="acc-btn" aria-expanded="true">Details <span class="sign" aria-hidden="true">+</span></button>
+            <div class="acc-panel"><div><p>Relaxed fit, falls below the knee. Single-breasted with horn buttons, two welt pockets and a full lining.</p></div></div>
+          </div>
+          <div class="acc-item">
+            <button type="button" class="acc-btn" aria-expanded="false">Fabric &amp; care <span class="sign" aria-hidden="true">+</span></button>
+            <div class="acc-panel"><div><p>[FABRIC COMPOSITION]. Dry clean only. Brush after wear and hang on a wide hanger.</p></div></div>
+          </div>
+          <div class="acc-item">
+            <button type="button" class="acc-btn" aria-expanded="false">Shipping &amp; returns <span class="sign" aria-hidden="true">+</span></button>
+            <div class="acc-panel"><div><p>[SHIPPING AND RETURNS POLICY]</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner container" style="gap:32px;padding-block:48px 32px">
+      <div class="wordmark" aria-hidden="true" style="font-size:clamp(2.5rem,7vw,6rem)">The Fitted Joint</div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> The Fitted Joint</span>
+        <span><a href="#">Privacy</a> · <a href="#">Terms</a></span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
