@@ -204,3 +204,11 @@ REVOKE EXECUTE ON FUNCTION create_cart(), cart_contents(UUID), set_cart_quantity
   add_to_cart(UUID, INT, INT), checkout(UUID, TEXT, TEXT, TEXT), subscribe(TEXT) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION create_cart(), cart_contents(UUID), set_cart_quantity(UUID, INT, INT),
   add_to_cart(UUID, INT, INT), checkout(UUID, TEXT, TEXT, TEXT), subscribe(TEXT) TO anon, authenticated;
+
+-- Supabase gives the public roles table privileges by default. Take them away from the
+-- private tables (so direct requests are refused, not just filtered) and make the
+-- catalogue read-only.
+REVOKE ALL ON customer, shopping_cart, cart_item, login_session, "order", order_item, newsletter_subscriber
+  FROM anon, authenticated;
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON category, affiliation, size_option, product, product_variant
+  FROM anon, authenticated;

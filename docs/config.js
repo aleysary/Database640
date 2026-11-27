@@ -4,6 +4,6 @@
 //
 // Leave both empty to run the site in demo mode with built-in sample products.
 window.TFJ_CONFIG = {
-  supabaseUrl: "",   // e.g. "https://abcdefghijklm.supabase.co"
-  supabaseKey: ""    // e.g. "sb_publishable_..." or the legacy anon key "eyJ..."
+  supabaseUrl: "https://wlldgcpaspsvmiwxtkwn.supabase.co",
+  supabaseKey: "sb_publishable_PN5j2BxG2r-i4_bLup9mdA_Z0yOnGkM"
 };
