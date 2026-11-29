@@ -411,3 +411,9 @@ body.bag-open .drawer { transform: none; visibility: visible; transition: transf
 @media (max-width: 860px) {
   .nav-actions .icon-btn:not(.menu-toggle) { display: none; }
 }
+
+/* Product page: the two small gallery tiles show close-ups of the product picture */
+.tile-img.detail img { transform: scale(1.9); }
+.tile-img.detail-top img { transform-origin: 50% 30%; }
+.tile-img.detail-low img { transform-origin: 62% 70%; }
+.tile-img.detail .hanger { display: none; }

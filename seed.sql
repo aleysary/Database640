@@ -55,24 +55,24 @@ INSERT INTO size_option (size_id, cat_id, size_label, size_type, size_system) VA
 
 -- product (18 rows)
 INSERT INTO product (prod_id, cat_id, aff_id, prod_name, prod_desc, prod_image_url) VALUES
-  (1, 1, 1, 'Arden Wool Overcoat', 'Long relaxed overcoat in heavyweight brushed wool.', 'https://cdn.example.com/products/arden-wool-overcoat.jpg'),
-  (2, 1, 2, 'Rook Waxed Jacket', 'Waxed cotton field jacket with corduroy collar.', 'https://cdn.example.com/products/rook-waxed-jacket.jpg'),
-  (3, 1, NULL, 'Tor Flannel Overshirt', 'Heavy flannel overshirt with chest pockets.', 'https://cdn.example.com/products/tor-flannel-overshirt.jpg'),
-  (4, 1, 1, 'Bram Quilted Liner', 'Lightweight quilted liner jacket.', 'https://cdn.example.com/products/bram-quilted-liner.jpg'),
-  (5, 2, 1, 'Fell Cable Knit', 'Chunky cable-knit crewneck in lambswool.', 'https://cdn.example.com/products/fell-cable-knit.jpg'),
-  (6, 2, NULL, 'Wren Merino Crew', 'Fine-gauge merino crewneck.', 'https://cdn.example.com/products/wren-merino-crew.jpg'),
-  (7, 2, 4, 'Moor Shawl Cardigan', 'Shawl-collar cardigan in brushed wool.', 'https://cdn.example.com/products/moor-shawl-cardigan.jpg'),
-  (8, 3, 2, 'Loma Pleated Trouser', 'Double-pleated wool-blend trouser.', 'https://cdn.example.com/products/loma-pleated-trouser.jpg'),
-  (9, 3, NULL, 'Ash Wide-Leg Trouser', 'Wide-leg cotton twill trouser.', 'https://cdn.example.com/products/ash-wide-leg-trouser.jpg'),
-  (10, 3, 2, 'Dale Fatigue Pant', 'Relaxed cotton ripstop fatigue pant.', 'https://cdn.example.com/products/dale-fatigue-pant.jpg'),
-  (11, 4, 2, 'Hale Oxford Shirt', 'Button-down shirt in washed oxford cloth.', 'https://cdn.example.com/products/hale-oxford-shirt.jpg'),
-  (12, 4, NULL, 'Coll Poplin Shirt', 'Crisp cotton poplin shirt.', 'https://cdn.example.com/products/coll-poplin-shirt.jpg'),
-  (13, 4, 4, 'Ridge Chambray Shirt', 'Workwear chambray shirt.', 'https://cdn.example.com/products/ridge-chambray-shirt.jpg'),
-  (14, 5, NULL, 'Base Heavyweight Tee', 'Boxy 280gsm cotton tee.', 'https://cdn.example.com/products/base-heavyweight-tee.jpg'),
-  (15, 5, 4, 'Pocket Tee', 'Everyday cotton tee with chest pocket.', 'https://cdn.example.com/products/pocket-tee.jpg'),
-  (16, 5, NULL, 'Loop Long-Sleeve Tee', 'Loopwheel long-sleeve tee.', 'https://cdn.example.com/products/loop-long-sleeve-tee.jpg'),
-  (17, 6, 3, 'Fen Leather Boot', 'Goodyear-welted leather lace-up boot.', 'https://cdn.example.com/products/fen-leather-boot.jpg'),
-  (18, 6, 3, 'Pell Suede Derby', 'Suede derby with crepe sole.', 'https://cdn.example.com/products/pell-suede-derby.jpg');
+  (1, 1, 1, 'Arden Wool Overcoat', 'Long relaxed overcoat in heavyweight brushed wool.', 'https://aleysary.github.io/Database640/images/products/arden-wool-overcoat.jpg'),
+  (2, 1, 2, 'Rook Waxed Jacket', 'Waxed cotton field jacket with corduroy collar.', 'https://aleysary.github.io/Database640/images/products/rook-waxed-jacket.jpg'),
+  (3, 1, NULL, 'Tor Flannel Overshirt', 'Heavy flannel overshirt with chest pockets.', 'https://aleysary.github.io/Database640/images/products/tor-flannel-overshirt.jpg'),
+  (4, 1, 1, 'Bram Quilted Liner', 'Lightweight quilted liner jacket.', 'https://aleysary.github.io/Database640/images/products/bram-quilted-liner.jpg'),
+  (5, 2, 1, 'Fell Cable Knit', 'Chunky cable-knit crewneck in lambswool.', 'https://aleysary.github.io/Database640/images/products/fell-cable-knit.jpg'),
+  (6, 2, NULL, 'Wren Merino Crew', 'Fine-gauge merino crewneck.', 'https://aleysary.github.io/Database640/images/products/wren-merino-crew.jpg'),
+  (7, 2, 4, 'Moor Shawl Cardigan', 'Shawl-collar cardigan in brushed wool.', 'https://aleysary.github.io/Database640/images/products/moor-shawl-cardigan.jpg'),
+  (8, 3, 2, 'Loma Pleated Trouser', 'Double-pleated wool-blend trouser.', 'https://aleysary.github.io/Database640/images/products/loma-pleated-trouser.jpg'),
+  (9, 3, NULL, 'Ash Wide-Leg Trouser', 'Wide-leg cotton twill trouser.', 'https://aleysary.github.io/Database640/images/products/ash-wide-leg-trouser.jpg'),
+  (10, 3, 2, 'Dale Fatigue Pant', 'Relaxed cotton ripstop fatigue pant.', 'https://aleysary.github.io/Database640/images/products/dale-fatigue-pant.jpg'),
+  (11, 4, 2, 'Hale Oxford Shirt', 'Button-down shirt in washed oxford cloth.', 'https://aleysary.github.io/Database640/images/products/hale-oxford-shirt.jpg'),
+  (12, 4, NULL, 'Coll Poplin Shirt', 'Crisp cotton poplin shirt.', 'https://aleysary.github.io/Database640/images/products/coll-poplin-shirt.jpg'),
+  (13, 4, 4, 'Ridge Chambray Shirt', 'Workwear chambray shirt.', 'https://aleysary.github.io/Database640/images/products/ridge-chambray-shirt.jpg'),
+  (14, 5, NULL, 'Base Heavyweight Tee', 'Boxy 280gsm cotton tee.', 'https://aleysary.github.io/Database640/images/products/base-heavyweight-tee.jpg'),
+  (15, 5, 4, 'Pocket Tee', 'Everyday cotton tee with chest pocket.', 'https://aleysary.github.io/Database640/images/products/pocket-tee.jpg'),
+  (16, 5, NULL, 'Loop Long-Sleeve Tee', 'Loopwheel long-sleeve tee.', 'https://aleysary.github.io/Database640/images/products/loop-long-sleeve-tee.jpg'),
+  (17, 6, 3, 'Fen Leather Boot', 'Goodyear-welted leather lace-up boot.', 'https://aleysary.github.io/Database640/images/products/fen-leather-boot.jpg'),
+  (18, 6, 3, 'Pell Suede Derby', 'Suede derby with crepe sole.', 'https://aleysary.github.io/Database640/images/products/pell-suede-derby.jpg');
 
 -- product_variant (92 rows)
 INSERT INTO product_variant (variant_id, prod_id, size_id, variant_price, variant_quantity) VALUES

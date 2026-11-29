@@ -531,7 +531,16 @@
     const main = $(".gallery .tile.main .tile-img");
     main.style.setProperty("--tone", tone(product.prod_id));
     main.innerHTML = photo(product.prod_image_url, product.prod_name);
-    $$(".gallery .tile:not(.main) .tile-img").forEach((el, i) => el.style.setProperty("--tone", tone(product.prod_id + i + 1)));
+    $$(".gallery .tile:not(.main) .tile-img").forEach((el, i) => {
+      el.style.setProperty("--tone", tone(product.prod_id + i + 1));
+      if (product.prod_image_url) {
+        // close-up crops of the product picture, so the gallery reads like detail shots
+        el.innerHTML = photo(product.prod_image_url, "");
+        el.classList.add("detail", i === 0 ? "detail-top" : "detail-low");
+        el.removeAttribute("role");
+        el.removeAttribute("aria-label");
+      }
+    });
 
     const price = $("[data-product-price]");
     const stockNote = $("[data-stock-note]");
