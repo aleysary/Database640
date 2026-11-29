@@ -26,11 +26,13 @@ built-in sample products, so you can open it straight away.
 2. **Load the database.** In the dashboard open **SQL Editor** and run these three files
    from this repo, in order:
    1. `schema.sql` – creates the tables (it drops them first if they exist)
-   2. `seed.sql` – fills them with fake data
+   2. **either** `seed.sql` – the catalogue plus fake customers and 40 fake orders (good for testing the dashboard),
+      **or** `seed-fresh.sql` – the catalogue and stock exactly as the live shop has it, with no orders or customers
    3. `docs/supabase-setup.sql` – adds read access to the catalogue, the
       `product_listing` and `variant_detail` views, and the `create_cart`,
       `add_to_cart`, `set_cart_quantity`, `cart_contents`, `checkout` and `subscribe`
       functions
+   4. `docs/owner-setup.sql` – the owner list and the owner dashboard functions
 3. **Copy your keys.** Go to **Project Settings → API Keys** and copy the Project URL and the
    **publishable** key (or the legacy **anon** key). Paste them into `config.js`.
    Never use the secret / `service_role` key in the website.
