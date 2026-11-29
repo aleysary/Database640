@@ -35,3 +35,8 @@ do anything. This means two things:
 This is essentially a way to track date/time and it tracks time in UTC, and includes
 the date as well as the time down to the seconds/milliseconds. This [link](https://www.datacamp.com/doc/postgresql/timestamptz)
 shows a little bit of how to use/input into it
+
+
+
+The code: https://github.com/aleysary/Database640
+The data: https://supabase.com/dashboard/project/wlldgcpaspsvmiwxtkwn
