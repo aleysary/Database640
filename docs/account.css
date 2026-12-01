@@ -1,0 +1,25 @@
+/* The Fitted Joint — customer account (shares the sign-in and panel styles in owner.css) */
+.account-main { max-width: 900px; padding-block: 40px 96px; }
+
+/* ---------- Sign up ---------- */
+.signup-fields { display: flex; flex-direction: column; gap: 14px; }
+.signup-fields[hidden] { display: none; }
+.auth-form textarea {
+  font: inherit; font-weight: 400; font-size: 15px; padding: 10px 14px; border-radius: 12px;
+  border: 1px solid #BEB8AD; background: #fff; color: var(--ink); resize: vertical;
+}
+.auth-form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ---------- Details ---------- */
+.details { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 24px; }
+.details dt { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.details dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+
+/* ---------- Order history ---------- */
+.orders-title { margin: 36px 0 16px; font-family: var(--display); font-size: 28px; font-weight: 600; letter-spacing: -.02em; }
+.orders-msg { margin: 0; color: var(--ink-soft); }
+.orders-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.order-card .panel-head { align-items: center; margin-bottom: 0; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.order-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding-top: 16px; }
+.order-foot p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.order-foot .order-total { font-size: 17px; color: var(--ink); }

@@ -409,7 +409,7 @@ body.bag-open .drawer { transform: none; visibility: visible; transition: transf
   .drawer-body { flex: 0 0 auto; overflow: visible; }
 }
 @media (max-width: 860px) {
-  .nav-actions .icon-btn:not(.menu-toggle) { display: none; }
+  .nav-actions .icon-btn:not(.menu-toggle):not(.account-link) { display: none; }
 }
 
 /* Product page: the two small gallery tiles show close-ups of the product picture */
@@ -417,3 +417,22 @@ body.bag-open .drawer { transform: none; visibility: visible; transition: transf
 .tile-img.detail-top img { transform-origin: 50% 30%; }
 .tile-img.detail-low img { transform-origin: 62% 70%; }
 .tile-img.detail .hanger { display: none; }
+
+/* ---------- Customer account link ---------- */
+.account-link { position: relative; }
+.account-link.signed-in::after {
+  content: ""; position: absolute; top: 9px; right: 9px; width: 8px; height: 8px;
+  border-radius: 999px; background: var(--accent);
+}
+.account-hint { margin: 0; font-size: 13px; color: var(--muted); }
+.account-hint[hidden] { display: none; }
+.account-hint a { text-decoration: underline; }
+
+/* keeps the logo and header buttons on one line on narrow phones */
+@media (max-width: 440px) {
+  .nav { column-gap: 4px; }
+  .nav .logo { font-size: 18px; }
+  .nav-actions { gap: 0; }
+  .nav-actions .icon-btn { width: 40px; }
+  .bag-btn { padding: 0 12px; }
+}

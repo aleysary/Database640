@@ -30,6 +30,7 @@
   const LIVE = Boolean(cfg.supabaseUrl && cfg.supabaseKey && window.supabase);
   const db = LIVE ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey) : null;
   const TOKEN_KEY = "tfj-cart-token";
+  const SESSION_KEY = "tfj-session-token"; // set by account.js when a customer signs in
 
   async function run(request) {
     const { data, error } = await request;
@@ -37,9 +38,26 @@
     return data;
   }
 
+  function forgetSession() {
+    store.del(SESSION_KEY);
+    store.del(TOKEN_KEY);
+  }
+
+  // Signed-in customers always shop with the bag saved to their account.
+  async function syncCart() {
+    try {
+      const token = await run(db.rpc("customer_cart", { p_session: store.get(SESSION_KEY), p_token: store.get(TOKEN_KEY) }));
+      store.set(TOKEN_KEY, token);
+      return token;
+    } catch (err) {
+      if (/sign in again/i.test(err.message)) forgetSession();
+      throw err;
+    }
+  }
   async function cartToken() {
     let token = store.get(TOKEN_KEY);
     if (!token) {
+      if (store.get(SESSION_KEY)) return syncCart();
       token = await run(db.rpc("create_cart"));
       store.set(TOKEN_KEY, token);
     }
@@ -65,7 +83,8 @@
     cart: async () => (store.get(TOKEN_KEY) ? withCart((t) => db.rpc("cart_contents", { p_token: t })) : []),
     add: (variantId, qty = 1) => withCart((t) => db.rpc("add_to_cart", { p_token: t, p_variant_id: variantId, p_qty: qty })),
     setQty: (variantId, qty) => withCart((t) => db.rpc("set_cart_quantity", { p_token: t, p_variant_id: variantId, p_qty: qty })),
-    checkout: (f) => withCart((t) => db.rpc("checkout", { p_token: t, p_email: f.email, p_address: f.address, p_method: f.method })),
+    checkout: async (f) => { if (store.get(SESSION_KEY)) await syncCart(); return withCart((t) => db.rpc("checkout", { p_token: t, p_email: f.email, p_address: f.address, p_method: f.method }));},
+    profile: async () => (store.get(SESSION_KEY) ? run(db.rpc("customer_profile", { p_session: store.get(SESSION_KEY) })) : null),
     subscribe: (email) => run(db.rpc("subscribe", { p_email: email })),
   };
 
@@ -131,6 +150,7 @@
     },
     checkout: async () => { throw new Error("Demo mode: add your Supabase details to config.js to place real orders."); },
     subscribe: () => wait(true),
+    profile: async () => null,
   };
 
   const api = LIVE ? liveApi : demoApi;
@@ -185,6 +205,7 @@
           <label>Payment method
             <select name="method"><option>Card</option><option>PayPal</option><option>Apple Pay</option><option>Gift card</option></select>
           </label>
+          <p class="account-hint" hidden><a href="account.html">Sign in or create an account</a> to save this order to your history.</p>
           <button type="submit" class="btn btn-dark">Place order</button>
           <p class="form-msg" role="status" aria-live="polite"></p>
         </form>
@@ -286,21 +307,26 @@
       try {
         const orderId = await api.checkout(f);
         form.reset();
+        fillCheckout();
         await refreshBag(true);
+        document.dispatchEvent(new Event("tfj:order"));
         $(".bag-items").innerHTML = `
           <div class="bag-done">
             <p class="bag-done-title">Thank you — order #${esc(orderId)} is placed.</p>
             <p>A confirmation will go to ${esc(f.email)}.</p>
+            ${customer ? '<p><a class="link-underline" href="account.html">View your orders</a></p>' : ""}
           </div>`;
       } catch (err) {
         msg.textContent = err.message;
+        if (/sign in again/i.test(err.message)) {
+          toast(err.message, true);
+          refreshAccount();
+        }
       } finally {
         submit.disabled = false;
         submit.textContent = "Place order";
       }
     });
-
-    refreshBag();
   }
 
   async function addToBag(variantId, label) {
@@ -313,6 +339,53 @@
       toast(err.message, true);
       return false;
     }
+  }
+
+  /* ================= Customer account ================= */
+  let customer = null; // the signed-in customer, or null for a guest
+
+  function fillCheckout() {
+    const form = $(".checkout-form");
+    if (!form || !customer) return;
+    if (!form.email.value) form.email.value = customer.cust_email_address;
+    if (!form.address.value) form.address.value = customer.cust_address;
+  }
+
+  function renderAccount() {
+    $$(".account-link").forEach((a) => {
+      a.classList.toggle("signed-in", Boolean(customer));
+      a.setAttribute("aria-label", customer ? `Your account (signed in as ${customer.cust_fname})` : "Sign in or create an account");
+    });
+    const hint = $(".account-hint");
+    if (hint) hint.hidden = !LIVE || Boolean(customer);
+    fillCheckout();
+  }
+
+  // Checks the saved sign-in, links the bag to the account, then redraws the bag and header.
+  async function refreshAccount() {
+    try {
+      customer = await api.profile();
+      if (customer) await syncCart();
+      else if (store.get(SESSION_KEY)) forgetSession(); // the session has expired
+    } catch (err) {
+      console.error(err);
+      customer = null;
+    }
+    renderAccount();
+    await refreshBag();
+  }
+
+  function initAccount() {
+    // Signing in or out clears the checkout form, so one person's details aren't left for the next.
+    const changed = () => {
+      const form = $(".checkout-form");
+      if (form) form.reset();
+      refreshAccount();
+    };
+    document.addEventListener("tfj:account", changed); // sent by account.js
+    window.addEventListener("storage", (e) => { if (e.key === SESSION_KEY) changed(); }); // another tab
+    window.addEventListener("pageshow", (e) => { if (e.persisted) changed(); }); // back button
+    refreshAccount();
   }
 
   /* ================= Header ================= */
@@ -621,6 +694,7 @@
     initHeader();
     initReveal();
     initBag();
+     initAccount();
     initShop();
     initNewsletter();
     initProductPage();

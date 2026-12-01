@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Your account — The Fitted Joint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="owner.css">
+  <link rel="stylesheet" href="account.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="account.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a href="index.html" class="logo">The Fitted Joint</a>
+      <div class="nav-links" id="nav-links">
+        <a class="link-underline" href="index.html#shop">Shop</a>
+        <a class="link-underline" href="index.html#edit">Collections</a>
+        <a class="link-underline" href="index.html#journal">Journal</a>
+      </div>
+      <div class="nav-actions">
+        <a class="icon-btn account-link" href="account.html" aria-label="Account" aria-current="page">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        </a>
+        <button type="button" class="btn btn-dark bag-btn" data-open-bag aria-controls="bag-drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+          <span>Bag (<span class="bag-count">0</span>)</span>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container account-main">
+
+    <!-- Sign in / create account -->
+    <section id="auth-view" class="auth-card" hidden>
+      <h1 class="h-section" id="auth-title">Sign in</h1>
+      <p class="auth-sub" id="auth-sub">Sign in to see your orders and keep your bag with your account.</p>
+      <form id="auth-form" class="auth-form" novalidate>
+        <div class="signup-fields" id="signup-fields" hidden>
+          <label>First name<input type="text" name="fname" autocomplete="given-name" required></label>
+          <label>Last name<input type="text" name="lname" autocomplete="family-name" required></label>
+          <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+          <label>Shipping address<textarea name="address" rows="2" autocomplete="street-address" required></textarea></label>
+        </div>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" minlength="8" required></label>
+        <button type="submit" class="btn btn-dark" id="auth-submit">Sign in</button>
+        <p class="auth-msg" role="status" aria-live="polite"></p>
+      </form>
+      <button type="button" class="auth-switch" id="auth-switch">New here? Create an account</button>
+    </section>
+
+    <!-- Not configured / couldn't load -->
+    <section id="blocked-view" class="auth-card" hidden>
+      <h1 class="h-section">Account unavailable</h1>
+      <p class="auth-sub" id="blocked-msg"></p>
+    </section>
+
+    <!-- Account -->
+    <section id="account-view" hidden>
+      <div class="dash-head">
+        <div>
+          <p class="eyebrow">Your account</p>
+          <h1 class="h-section" id="account-name"></h1>
+        </div>
+        <button type="button" class="btn btn-ghost owner-small-btn" id="sign-out">Sign out</button>
+      </div>
+
+      <article class="panel">
+        <header class="panel-head"><h2>Your details</h2></header>
+        <dl class="details" id="details"></dl>
+      </article>
+
+      <h2 class="orders-title">Past orders</h2>
+      <div id="my-orders" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner container" style="gap:32px;padding-block:48px 32px">
+      <div class="wordmark" aria-hidden="true" style="font-size:clamp(2.5rem,7vw,6rem)">The Fitted Joint</div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> The Fitted Joint</span>
+        <span><a href="#">Privacy</a> · <a href="#">Terms</a></span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
