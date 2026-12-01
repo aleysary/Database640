@@ -1,5 +1,10 @@
 # Database640
-
+# Overview
+## Repository Architecture
+The docs/ folder contains all of the files necessary for the website. The docs/README.md explains the website and has a link to view it. 
+The schema.sql has the initial table creation commands written for PostgreSQL. seed.sql and seed-fresh.sql both seed the database with values. 
+For seed-fresh.sql, the initial population data inserts all the necessary data for product creation and things like it, without existing order and accounts.
+The seed.sql essentially does the same as seed-fresh.sql, but it adds fake order and customer information for demo purposes.
 [Google Doc](https://docs.google.com/document/d/1SjoJoBoz8AGFVWCXA68KRHIdC0CBDnnwGJ3dgsWKoJ0/edit?usp=sharing)
 
 # SQL Notes
