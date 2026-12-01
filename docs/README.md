@@ -20,6 +20,7 @@ built-in sample products, so you can open it straight away.
 | `config.js` | Your Supabase URL and publishable key |
 | `supabase-setup.sql` | Permissions, views and functions the site calls |
 | `customer-setup.sql` | Password hash column and the customer account functions |
+| `business-intelligence-setup.sql` | Restock forecast, bought-together and sales trend reports for the owner |
 
 ## Connect it to the database (about 10 minutes)
 
@@ -35,6 +36,7 @@ built-in sample products, so you can open it straight away.
       functions
    4. `docs/owner-setup.sql` – the owner list and the owner dashboard functions
    5. `docs/customer-setup.sql` - customer accounts, saved bags and order history
+   6. `docs/business-intelligence-setup.sql` – the owner dashboard's business insights
 3. **Copy your keys.** Go to **Project Settings → API Keys** and copy the Project URL and the
    **publishable** key (or the legacy **anon** key). Paste them into `config.js`.
    Never use the secret / `service_role` key in the website.
@@ -61,6 +63,9 @@ Browser (script.js)  ──HTTPS──>  Supabase REST API  ──>  PostgreSQL
 - **Customer bags and orders** – when a customer is signed in, `customer_cart()` puts their
   `cust_id` on the cart, and `checkout()` copies it to the order. `customer_orders()` returns
   only that customer's orders. Guests can still shop and check out.
+- **Business insights** – the owner dashboard calls `restock_forecast()`,
+  `frequently_bought_together()` and `monthly_sales_trend()`, which return rows only to the
+  owner. `owner.js` turns the results into short written takeaways.
 - **Security** – Row Level Security is on for every table. Customers, orders and sessions
   can't be read or written directly from the browser; only the functions above can touch
   them.

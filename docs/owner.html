@@ -109,6 +109,72 @@
           </article>
         </div>
       </div>
+
+      <!-- Business insights -->
+      <div class="insights-head">
+        <p class="eyebrow">Business insights</p>
+        <h2 class="h-section">What to do next</h2>
+      </div>
+
+      <div class="dash-grid two">
+        <article class="panel">
+          <header class="panel-head">
+            <h2>Sales trend</h2>
+            <p>Last 12 months, New York time</p>
+          </header>
+          <ul class="insight-list" id="trend-notes" aria-live="polite"></ul>
+          <div class="chart-legend" aria-hidden="true">
+            <span><i class="key-col"></i>Revenue</span>
+            <span><i class="key-line"></i>3-month average</span>
+            <span><i class="key-col partial"></i>Month in progress</span>
+          </div>
+          <div class="chart" id="chart-trend" role="img" aria-label="Monthly revenue columns with a 3-month average line"></div>
+          <details class="table-toggle"><summary>Show as table</summary><div class="table-wrap" id="table-trend"></div></details>
+        </article>
+        <article class="panel">
+          <header class="panel-head">
+            <h2>Frequently bought together</h2>
+            <label class="panel-control">Seen in at least
+              <select id="pair-min">
+                <option value="1">1 order</option>
+                <option value="2" selected>2 orders</option>
+                <option value="3">3 orders</option>
+                <option value="5">5 orders</option>
+              </select>
+            </label>
+          </header>
+          <ul class="insight-list" id="pair-notes" aria-live="polite"></ul>
+          <div class="table-wrap" id="pairs"></div>
+          <details class="table-toggle"><summary>Show all measures</summary><div class="table-wrap" id="table-pairs"></div></details>
+        </article>
+      </div>
+
+      <article class="panel">
+        <header class="panel-head">
+          <h2>Restock forecast</h2>
+          <div class="panel-controls">
+            <label class="panel-control">Based on sales from the last
+              <select id="restock-days">
+                <option value="30">30 days</option>
+                <option value="60">60 days</option>
+                <option value="90" selected>90 days</option>
+                <option value="180">180 days</option>
+              </select>
+            </label>
+            <label class="panel-control">Stock enough for
+              <select id="restock-cover">
+                <option value="14">14 days</option>
+                <option value="30" selected>30 days</option>
+                <option value="60">60 days</option>
+                <option value="90">90 days</option>
+              </select>
+            </label>
+          </div>
+        </header>
+        <ul class="insight-list" id="restock-notes" aria-live="polite"></ul>
+        <div class="table-wrap" id="restock"></div>
+        <details class="table-toggle"><summary>Show every size</summary><div class="table-wrap" id="table-restock"></div></details>
+      </article>
     </section>
   </main>
 
